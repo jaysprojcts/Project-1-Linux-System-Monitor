@@ -234,7 +234,7 @@ def show_disk_activity():
 def show_full_report():
     print("\n")
     print("=" * 60)
-    print("        J'S LINUX SYSTEM MONITOR")
+    print("         LINUX SYSTEM MONITOR")
     print("=" * 60)
 
     show_system_info()
@@ -264,7 +264,7 @@ def show_menu():
     while True:
         print("\n")
         print("=" * 40)
-        print("       J'S LINUX SYSTEM MONITOR")
+        print("        LINUX SYSTEM MONITOR")
         print("=" * 40)
 
         print("1. System Information")
