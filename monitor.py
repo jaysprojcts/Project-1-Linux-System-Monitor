@@ -1,4 +1,4 @@
-```python
+
 import socket
 import platform
 import psutil
@@ -330,4 +330,3 @@ print("--------------------------------------")
 print("System monitor starting...")
 
 show_menu()
-```
