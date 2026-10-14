@@ -1,4 +1,3 @@
-
 import socket
 import platform
 import psutil
@@ -187,23 +186,28 @@ def show_battery():
 
 # Part 12:
 # Monitor system temperatures.
-# We check temperatures reported by Linux.
+# We check temperatures reported by the operating system.
+# Temperature information may not be available on every system.
 
 def show_temperature():
     print("\n========== TEMPERATURE ==========")
 
-    temperatures = psutil.sensors_temperatures()
+    try:
+        temperatures = psutil.sensors_temperatures()
 
-    if temperatures:
-        for sensor, readings in temperatures.items():
-            print(f"Temperature Sensor: {sensor}")
+        if temperatures:
+            for sensor, readings in temperatures.items():
+                print(f"Temperature Sensor: {sensor}")
 
-            for reading in readings:
-                label = reading.label if reading.label else "Sensor"
-                print(f"  {label}: {reading.current}°C")
+                for reading in readings:
+                    label = reading.label if reading.label else "Sensor"
+                    print(f"  {label}: {reading.current}°C")
 
-    else:
-        print("Temperature information is not available.")
+        else:
+            print("Temperature information is not available on this system.")
+
+    except Exception:
+        print("Temperature monitoring is not supported on this system.")
 
 
 # Part 13:
