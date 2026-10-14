@@ -318,7 +318,7 @@ def show_menu():
             show_full_report()
 
         elif choice == "0":
-            print("\nExiting J's Linux System Monitor...")
+            print("\nExiting  Linux System Monitor...")
             break
 
         else:
@@ -329,7 +329,7 @@ def show_menu():
 # Start the Program
 # ============================================================
 
-print("J's Project 1 - Linux System Monitor")
+print(" Project 1 - Linux System Monitor")
 print("--------------------------------------")
 print("System monitor starting...")
 
