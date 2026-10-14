@@ -5,7 +5,7 @@ import time
 
 
 # ============================================================
-# J's Project 1 - Linux System Monitor
+# Project 1 - Linux System Monitor
 # ============================================================
 
 
