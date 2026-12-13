@@ -97,20 +97,23 @@ def show_network_traffic():
 
 # Part 7:
 # Monitor running processes.
-# We check which programs and processes are currently running.
+# We show the top 10 processes using the most memory.
 
 def show_processes():
-    print("\n========== RUNNING PROCESSES ==========")
+    print("\n========== TOP 10 PROCESSES (BY MEMORY) ==========")
 
-    for process in psutil.process_iter(["pid", "name"]):
+    processes = []
+
+    for process in psutil.process_iter(["pid", "name", "memory_percent"]):
         try:
-            pid = process.info["pid"]
-            name = process.info["name"]
-
-            print(f"PID: {pid} | Name: {name}")
-
+            processes.append(process.info)
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
+
+    processes.sort(key=lambda p: p["memory_percent"] or 0, reverse=True)
+
+    for info in processes[:10]:
+        print(f"PID: {info['pid']} | Name: {info['name']} | Memory: {(info['memory_percent'] or 0):.1f}%")
 
 
 # Part 8:
@@ -156,11 +159,11 @@ def show_uptime():
 
     uptime_seconds = current_time - boot_time
 
-    uptime_hours = uptime_seconds / 3600
-    uptime_days = uptime_hours / 24
+    days = int(uptime_seconds // 86400)
+    hours = int((uptime_seconds % 86400) // 3600)
+    minutes = int((uptime_seconds % 3600) // 60)
 
-    print(f"System Uptime: {uptime_days:.2f} days")
-    print(f"System Uptime: {uptime_hours:.2f} hours")
+    print(f"System Uptime: {days} days, {hours} hours, {minutes} minutes")
 
 
 # Part 11:
@@ -279,7 +282,7 @@ def show_menu():
         print("10. Refresh Full Report")
         print("0. Exit")
 
-        choice = input("\nSelect an option: ")
+        choice = input("\nSelect an option: ").strip()
 
         if choice == "1":
             show_system_info()
@@ -318,7 +321,7 @@ def show_menu():
             show_full_report()
 
         elif choice == "0":
-            print("\nExiting  Linux System Monitor...")
+            print("\nExiting Linux System Monitor...")
             break
 
         else:
@@ -329,8 +332,9 @@ def show_menu():
 # Start the Program
 # ============================================================
 
-print(" Project 1 - Linux System Monitor")
-print("--------------------------------------")
-print("System monitor starting...")
+if __name__ == "__main__":
+    print("Project 1 - Linux System Monitor")
+    print("--------------------------------------")
+    print("System monitor starting...")
 
-show_menu()
+    show_menu()
